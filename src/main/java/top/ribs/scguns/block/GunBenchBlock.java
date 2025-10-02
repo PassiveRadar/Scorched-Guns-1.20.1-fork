@@ -2,13 +2,10 @@ package top.ribs.scguns.block;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.network.chat.Component;
 import net.minecraft.stats.Stats;
 import net.minecraft.world.*;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.inventory.ContainerLevelAccess;
-import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.*;
@@ -19,7 +16,6 @@ import net.minecraft.world.level.block.state.properties.DirectionProperty;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import top.ribs.scguns.blockentity.GunBenchBlockEntity;
-import top.ribs.scguns.client.screen.GunBenchMenu;
 
 public class GunBenchBlock  extends Block implements EntityBlock {
     private static final Component CONTAINER_TITLE = Component.translatable("container.gun_bench");
@@ -69,15 +65,13 @@ public class GunBenchBlock  extends Block implements EntityBlock {
     public void onRemove(BlockState state, Level level, BlockPos pos, BlockState newState, boolean isMoving) {
         if (!state.is(newState.getBlock())) {
             BlockEntity blockEntity = level.getBlockEntity(pos);
-            if (blockEntity instanceof GunBenchBlockEntity) {
-                ((GunBenchBlockEntity) blockEntity).dropContents(null);
+            if (blockEntity instanceof GunBenchBlockEntity gunBenchBlockEntity) {
+                gunBenchBlockEntity.dropContents(level, pos);
                 level.updateNeighbourForOutputSignal(pos, this);
             }
-
             super.onRemove(state, level, pos, newState, isMoving);
         }
     }
-
 
     @Override
     public MenuProvider getMenuProvider(BlockState state, Level level, BlockPos pos) {

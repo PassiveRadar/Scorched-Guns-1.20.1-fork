@@ -1,39 +1,44 @@
 {
   "type": "scguns:gun_bench",
+  "pattern": [
+    " BCD",
+    "EFGH",
+    "I J "
+  ],
+  "key": {
+    "E": {
+      "item": "minecraft:heart_of_the_sea"
+    },
+    "F": {
+      "item": "scguns:gun_parts"
+    },
+    "B": {
+      "item": "scguns:anthralite_ingot"
+    },
+    "C": {
+      "item": "scguns:heavy_gun_barrel"
+    },
+    "G": {
+      "item": "scguns:heavy_gun_barrel"
+    },
+    "D": {
+      "item": "scguns:heavy_gun_barrel"
+    },
+    "H": {
+      "item": "scguns:heavy_gun_barrel"
+    },
+    "I": {
+      "item": "scguns:gun_grip"
+    },
+    "J": {
+      "tag": "minecraft:planks"
+    }
+  },
+  "blueprint": {
+    "item": "scguns:ocean_blueprint"
+  },
   "result": {
     "item": "scguns:floundergat",
     "count": 1
-  },
-  "ingredients": {
-    "blueprint": {
-      "item": "scguns:ocean_blueprint"
-    },
-    "gun_internal_1": {
-      "item": "minecraft:heart_of_the_sea"
-    },
-    "gun_internal_2": {
-      "item": "scguns:gun_parts"
-    },
-    "gun_top_internal_2": {
-      "item": "scguns:anthralite_ingot"
-    },
-    "gun_top_barrel_1": {
-      "item": "scguns:heavy_gun_barrel"
-    },
-    "gun_barrel_1": {
-      "item": "scguns:heavy_gun_barrel"
-    },
-    "gun_top_barrel_2": {
-      "item": "scguns:heavy_gun_barrel"
-    },
-    "gun_barrel_2": {
-      "item": "scguns:heavy_gun_barrel"
-    },
-    "gun_grip": {
-      "item": "scguns:gun_grip"
-    },
-    "gun_magazine": {
-      "tag": "minecraft:planks"
-    }
   }
 }

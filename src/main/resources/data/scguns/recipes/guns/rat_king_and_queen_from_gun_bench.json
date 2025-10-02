@@ -1,33 +1,38 @@
 {
   "type": "scguns:gun_bench",
+  "pattern": [
+    " BC ",
+    "EFG ",
+    "I J "
+  ],
+  "key": {
+    "E": {
+      "item": "scguns:rapid_firing_unit"
+    },
+    "F": {
+      "item": "scguns:heavy_gun_parts"
+    },
+    "B": {
+      "item": "scguns:scorched_gun_frame"
+    },
+    "G": {
+      "item": "scguns:gun_barrel"
+    },
+    "C": {
+      "item": "scguns:anthralite_ingot"
+    },
+    "I": {
+      "item": "scguns:gun_grip"
+    },
+    "J": {
+      "item": "scguns:gun_magazine"
+    }
+  },
+  "blueprint": {
+    "item": "scguns:scorched_blueprint"
+  },
   "result": {
     "item": "scguns:rat_king_and_queen",
     "count": 1
-  },
-  "ingredients": {
-    "blueprint": {
-      "item": "scguns:scorched_blueprint"
-    },
-    "gun_internal_1": {
-      "item": "scguns:rapid_firing_unit"
-    },
-    "gun_internal_2": {
-      "item": "scguns:heavy_gun_parts"
-    },
-    "gun_top_internal_2": {
-      "item": "scguns:scorched_gun_frame"
-    },
-    "gun_barrel_1": {
-      "item": "scguns:gun_barrel"
-    },
-    "gun_top_barrel_1": {
-      "item": "scguns:anthralite_ingot"
-    },
-    "gun_grip": {
-      "item": "scguns:gun_grip"
-    },
-    "gun_magazine": {
-      "item": "scguns:gun_magazine"
-    }
   }
 }

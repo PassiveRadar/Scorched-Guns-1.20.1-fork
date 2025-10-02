@@ -1,42 +1,47 @@
 {
   "type": "scguns:gun_bench",
+  "pattern": [
+    "ABCD",
+    "EFGH",
+    "I J "
+  ],
+  "key": {
+    "E": {
+      "item": "scguns:firing_unit"
+    },
+    "F": {
+      "item": "minecraft:sculk_sensor"
+    },
+    "B": {
+      "item": "scguns:diamond_steel_gun_frame"
+    },
+    "A": {
+      "item": "minecraft:echo_shard"
+    },
+    "G": {
+      "item": "scguns:heavy_gun_barrel"
+    },
+    "C": {
+      "item": "scguns:heavy_gun_barrel"
+    },
+    "H": {
+      "item": "scguns:gun_barrel"
+    },
+    "D": {
+      "item": "scguns:gun_barrel"
+    },
+    "I": {
+      "item": "scguns:gun_grip"
+    },
+    "J": {
+      "tag": "minecraft:planks"
+    }
+  },
+  "blueprint": {
+    "item": "scguns:deep_dark_blueprint"
+  },
   "result": {
     "item": "scguns:echoes_2",
     "count": 1
-  },
-  "ingredients": {
-    "blueprint": {
-      "item": "scguns:deep_dark_blueprint"
-    },
-    "gun_internal_1": {
-      "item": "scguns:firing_unit"
-    },
-    "gun_internal_2": {
-      "item": "minecraft:sculk_sensor"
-    },
-    "gun_top_internal_2": {
-      "item": "scguns:diamond_steel_gun_frame"
-    },
-    "gun_top_internal_1": {
-      "item": "minecraft:echo_shard"
-    },
-    "gun_barrel_1": {
-      "item": "scguns:heavy_gun_barrel"
-    },
-    "gun_top_barrel_1": {
-      "item": "scguns:heavy_gun_barrel"
-    },
-    "gun_barrel_2": {
-      "item": "scguns:gun_barrel"
-    },
-    "gun_top_barrel_2": {
-      "item": "scguns:gun_barrel"
-    },
-    "gun_grip": {
-      "item": "scguns:gun_grip"
-    },
-    "gun_magazine": {
-      "tag": "minecraft:planks"
-    }
   }
 }

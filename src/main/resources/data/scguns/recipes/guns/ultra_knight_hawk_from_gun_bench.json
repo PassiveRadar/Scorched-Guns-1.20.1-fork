@@ -1,36 +1,41 @@
 {
   "type": "scguns:gun_bench",
+  "pattern": [
+    "ABC ",
+    "EFGH",
+    "I   "
+  ],
+  "key": {
+    "E": {
+      "item": "scguns:firing_unit"
+    },
+    "F": {
+      "item": "minecraft:iron_block"
+    },
+    "B": {
+      "item": "scguns:heavy_gun_parts"
+    },
+    "A": {
+      "item": "scguns:treated_iron_ingot"
+    },
+    "C": {
+      "item": "minecraft:iron_block"
+    },
+    "G": {
+      "item": "scguns:heavy_gun_barrel"
+    },
+    "H": {
+      "item": "scguns:heavy_gun_barrel"
+    },
+    "I": {
+      "item": "scguns:gun_grip"
+    }
+  },
+  "blueprint": {
+    "item": "scguns:iron_blueprint"
+  },
   "result": {
     "item": "scguns:ultra_knight_hawk",
     "count": 1
-  },
-  "ingredients": {
-    "blueprint": {
-      "item": "scguns:iron_blueprint"
-    },
-    "gun_internal_1": {
-      "item": "scguns:firing_unit"
-    },
-    "gun_internal_2": {
-      "item": "minecraft:iron_block"
-    },
-    "gun_top_internal_2": {
-      "item": "scguns:heavy_gun_parts"
-    },
-    "gun_top_internal_1": {
-      "item": "scguns:treated_iron_ingot"
-    },
-    "gun_top_barrel_1": {
-      "item": "minecraft:iron_block"
-    },
-    "gun_barrel_1": {
-      "item": "scguns:heavy_gun_barrel"
-    },
-    "gun_barrel_2": {
-      "item": "scguns:heavy_gun_barrel"
-    },
-    "gun_grip": {
-      "item": "scguns:gun_grip"
-    }
   }
 }

@@ -1,39 +1,44 @@
 {
   "type": "scguns:gun_bench",
+  "pattern": [
+    "ABC ",
+    "EFGH",
+    "I J "
+  ],
+  "key": {
+    "E": {
+      "item": "scguns:rapid_firing_unit"
+    },
+    "F": {
+      "item": "scguns:heavy_gun_parts"
+    },
+    "A": {
+      "item": "scguns:scorched_ingot"
+    },
+    "B": {
+      "item": "scguns:scorched_gun_frame"
+    },
+    "H": {
+      "item": "scguns:gun_barrel"
+    },
+    "I": {
+      "item": "scguns:gun_grip"
+    },
+    "G": {
+      "item": "scguns:heavy_gun_barrel"
+    },
+    "C": {
+      "item": "scguns:scorched_ingot"
+    },
+    "J": {
+      "item": "scguns:gun_magazine"
+    }
+  },
+  "blueprint": {
+    "item": "scguns:scorched_blueprint"
+  },
   "result": {
     "item": "scguns:earths_corpse",
     "count": 1
-  },
-  "ingredients": {
-    "blueprint": {
-      "item": "scguns:scorched_blueprint"
-    },
-    "gun_internal_1": {
-      "item": "scguns:rapid_firing_unit"
-    },
-    "gun_internal_2": {
-      "item": "scguns:heavy_gun_parts"
-    },
-    "gun_top_internal_1": {
-      "item": "scguns:scorched_ingot"
-    },
-    "gun_top_internal_2": {
-      "item": "scguns:scorched_gun_frame"
-    },
-    "gun_barrel_2": {
-      "item": "scguns:gun_barrel"
-    },
-    "gun_grip": {
-      "item": "scguns:gun_grip"
-    },
-    "gun_barrel_1": {
-      "item": "scguns:heavy_gun_barrel"
-    },
-    "gun_top_barrel_1": {
-      "item": "scguns:scorched_ingot"
-    },
-    "gun_magazine": {
-      "item": "scguns:gun_magazine"
-    }
   }
 }

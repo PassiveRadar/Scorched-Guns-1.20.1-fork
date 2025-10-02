@@ -1,42 +1,47 @@
 {
   "type": "scguns:gun_bench",
+  "pattern": [
+    "ABCD",
+    "EFGH",
+    "I J "
+  ],
+  "key": {
+    "E": {
+      "item": "scguns:heavy_gun_parts"
+    },
+    "F": {
+      "item": "scguns:heavy_gun_barrel"
+    },
+    "A": {
+      "item": "scguns:firing_unit"
+    },
+    "B": {
+      "item": "scguns:heavy_gun_barrel"
+    },
+    "H": {
+      "item": "scguns:heavy_gun_barrel"
+    },
+    "D": {
+      "item": "scguns:heavy_gun_barrel"
+    },
+    "I": {
+      "item": "scguns:gun_grip"
+    },
+    "G": {
+      "item": "scguns:heavy_gun_barrel"
+    },
+    "C": {
+      "item": "scguns:heavy_gun_barrel"
+    },
+    "J": {
+      "tag": "minecraft:planks"
+    }
+  },
+  "blueprint": {
+    "item": "scguns:frontier_blueprint"
+  },
   "result": {
     "item": "scguns:big_bore",
     "count": 1
-  },
-  "ingredients": {
-    "blueprint": {
-      "item": "scguns:frontier_blueprint"
-    },
-    "gun_internal_1": {
-      "item": "scguns:heavy_gun_parts"
-    },
-    "gun_internal_2": {
-      "item": "scguns:heavy_gun_barrel"
-    },
-    "gun_top_internal_1": {
-      "item": "scguns:firing_unit"
-    },
-    "gun_top_internal_2": {
-      "item": "scguns:heavy_gun_barrel"
-    },
-    "gun_barrel_2": {
-      "item": "scguns:heavy_gun_barrel"
-    },
-    "gun_top_barrel_2": {
-      "item": "scguns:heavy_gun_barrel"
-    },
-    "gun_grip": {
-      "item": "scguns:gun_grip"
-    },
-    "gun_barrel_1": {
-      "item": "scguns:heavy_gun_barrel"
-    },
-    "gun_top_barrel_1": {
-      "item":"scguns:heavy_gun_barrel"
-    },
-    "gun_magazine": {
-      "tag": "minecraft:planks"
-    }
   }
 }

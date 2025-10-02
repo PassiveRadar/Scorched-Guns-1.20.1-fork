@@ -1,30 +1,35 @@
 {
   "type": "scguns:gun_bench",
+  "pattern": [
+    " B  ",
+    "EFGH",
+    "I   "
+  ],
+  "key": {
+    "E": {
+      "item": "scguns:firing_unit"
+    },
+    "F": {
+      "item": "scguns:heavy_gun_parts"
+    },
+    "B": {
+      "item": "scguns:treated_iron_ingot"
+    },
+    "G": {
+      "item": "scguns:heavy_gun_barrel"
+    },
+    "H": {
+      "item": "scguns:heavy_gun_barrel"
+    },
+    "I": {
+      "item": "scguns:gun_grip"
+    }
+  },
+  "blueprint": {
+    "item": "scguns:iron_blueprint"
+  },
   "result": {
     "item": "scguns:brawler",
     "count": 1
-  },
-  "ingredients": {
-    "blueprint": {
-      "item": "scguns:iron_blueprint"
-    },
-    "gun_internal_1": {
-      "item": "scguns:firing_unit"
-    },
-    "gun_internal_2": {
-      "item": "scguns:heavy_gun_parts"
-    },
-    "gun_top_internal_2": {
-      "item": "scguns:treated_iron_ingot"
-    },
-    "gun_barrel_1": {
-      "item": "scguns:heavy_gun_barrel"
-    },
-    "gun_barrel_2": {
-      "item": "scguns:heavy_gun_barrel"
-    },
-    "gun_grip": {
-      "item": "scguns:gun_grip"
-    }
   }
 }

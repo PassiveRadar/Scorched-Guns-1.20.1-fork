@@ -1,39 +1,44 @@
 {
   "type": "scguns:gun_bench",
+  "pattern": [
+    "ABC ",
+    "EFGH",
+    "I J "
+  ],
+  "key": {
+    "E": {
+      "item": "scguns:energy_core"
+    },
+    "F": {
+      "item": "scguns:heavy_gun_parts"
+    },
+    "A": {
+      "item": "scguns:gun_grip"
+    },
+    "B": {
+      "item": "scguns:diamond_steel_gun_frame"
+    },
+    "H": {
+      "item": "scguns:gun_barrel"
+    },
+    "I": {
+      "item": "scguns:diamond_steel_gun_frame"
+    },
+    "G": {
+      "item": "scguns:gun_barrel"
+    },
+    "C": {
+      "item": "minecraft:amethyst_shard"
+    },
+    "J": {
+      "item": "scguns:diamond_steel_gun_frame"
+    }
+  },
+  "blueprint": {
+    "item": "scguns:diamond_steel_blueprint"
+  },
   "result": {
     "item": "scguns:shard_culler",
     "count": 1
-  },
-  "ingredients": {
-    "blueprint": {
-      "item": "scguns:diamond_steel_blueprint"
-    },
-    "gun_internal_1": {
-      "item": "scguns:energy_core"
-    },
-    "gun_internal_2": {
-      "item": "scguns:heavy_gun_parts"
-    },
-    "gun_top_internal_1": {
-      "item": "scguns:gun_grip"
-    },
-    "gun_top_internal_2": {
-      "item": "scguns:diamond_steel_gun_frame"
-    },
-    "gun_barrel_2": {
-      "item": "scguns:gun_barrel"
-    },
-    "gun_grip": {
-      "item": "scguns:diamond_steel_gun_frame"
-    },
-    "gun_barrel_1": {
-      "item": "scguns:gun_barrel"
-    },
-    "gun_top_barrel_1": {
-      "item": "minecraft:amethyst_shard"
-    },
-    "gun_magazine": {
-      "item": "scguns:diamond_steel_gun_frame"
-    }
   }
 }

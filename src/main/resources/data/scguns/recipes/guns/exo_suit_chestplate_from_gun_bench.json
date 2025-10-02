@@ -1,33 +1,38 @@
 {
   "type": "scguns:gun_bench",
+  "pattern": [
+    "A C ",
+    "EFG ",
+    "I J "
+  ],
+  "key": {
+    "E": {
+      "item": "scguns:anthralite_ingot"
+    },
+    "A": {
+      "item": "scguns:anthralite_ingot"
+    },
+    "G": {
+      "item": "scguns:anthralite_ingot"
+    },
+    "C": {
+      "item": "scguns:anthralite_ingot"
+    },
+    "F": {
+      "item": "scguns:anthralite_ingot"
+    },
+    "I": {
+      "item": "scguns:anthralite_ingot"
+    },
+    "J": {
+      "item": "scguns:anthralite_ingot"
+    }
+  },
+  "blueprint": {
+    "item": "scguns:exo_suit_blueprint"
+  },
   "result": {
     "item": "scguns:exo_suit_chestplate",
     "count": 1
-  },
-  "ingredients": {
-    "blueprint": {
-      "item": "scguns:exo_suit_blueprint"
-    },
-    "gun_internal_1": {
-      "item": "scguns:anthralite_ingot"
-    },
-    "gun_top_internal_1": {
-      "item": "scguns:anthralite_ingot"
-    },
-    "gun_barrel_1": {
-      "item": "scguns:anthralite_ingot"
-    },
-    "gun_top_barrel_1": {
-      "item": "scguns:anthralite_ingot"
-    },
-    "gun_internal_2": {
-      "item": "scguns:anthralite_ingot"
-    },
-    "gun_grip": {
-      "item": "scguns:anthralite_ingot"
-    },
-    "gun_magazine": {
-      "item": "scguns:anthralite_ingot"
-    }
   }
 }

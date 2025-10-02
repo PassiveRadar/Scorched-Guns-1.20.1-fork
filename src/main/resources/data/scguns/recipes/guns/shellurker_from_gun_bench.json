@@ -1,42 +1,47 @@
 {
   "type": "scguns:gun_bench",
+  "pattern": [
+    "ABCD",
+    "EFGH",
+    "I J "
+  ],
+  "key": {
+    "E": {
+      "item": "scguns:firing_unit"
+    },
+    "F": {
+      "item": "scguns:heavy_gun_parts"
+    },
+    "A": {
+      "item": "scguns:diamond_steel_gun_frame"
+    },
+    "B": {
+      "item": "scguns:diamond_steel_gun_frame"
+    },
+    "H": {
+      "item": "scguns:gun_barrel"
+    },
+    "I": {
+      "item": "scguns:gun_grip"
+    },
+    "G": {
+      "item": "scguns:heavy_gun_barrel"
+    },
+    "C": {
+      "item": "minecraft:shulker_shell"
+    },
+    "D": {
+      "item": "minecraft:shulker_shell"
+    },
+    "J": {
+      "item": "minecraft:shulker_shell"
+    }
+  },
+  "blueprint": {
+    "item": "scguns:end_blueprint"
+  },
   "result": {
     "item": "scguns:shellurker",
     "count": 1
-  },
-  "ingredients": {
-    "blueprint": {
-      "item": "scguns:end_blueprint"
-    },
-    "gun_internal_1": {
-      "item": "scguns:firing_unit"
-    },
-    "gun_internal_2": {
-      "item": "scguns:heavy_gun_parts"
-    },
-    "gun_top_internal_1": {
-      "item": "scguns:diamond_steel_gun_frame"
-    },
-    "gun_top_internal_2": {
-      "item": "scguns:diamond_steel_gun_frame"
-    },
-    "gun_barrel_2": {
-      "item": "scguns:gun_barrel"
-    },
-    "gun_grip": {
-      "item": "scguns:gun_grip"
-    },
-    "gun_barrel_1": {
-      "item": "scguns:heavy_gun_barrel"
-    },
-    "gun_top_barrel_1": {
-      "item": "minecraft:shulker_shell"
-    },
-    "gun_top_barrel_2": {
-      "item": "minecraft:shulker_shell"
-    },
-    "gun_magazine": {
-      "item": "minecraft:shulker_shell"
-    }
   }
 }

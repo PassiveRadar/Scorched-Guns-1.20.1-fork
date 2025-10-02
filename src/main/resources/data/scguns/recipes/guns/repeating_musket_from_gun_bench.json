@@ -1,36 +1,41 @@
 {
   "type": "scguns:gun_bench",
+  "pattern": [
+    "AB  ",
+    "EFGH",
+    "I J "
+  ],
+  "key": {
+    "E": {
+      "item": "minecraft:flint"
+    },
+    "F": {
+      "item": "minecraft:cobblestone"
+    },
+    "A": {
+      "item": "scguns:firing_unit"
+    },
+    "B": {
+      "item": "scguns:gun_parts"
+    },
+    "H": {
+      "item": "scguns:stone_gun_barrel"
+    },
+    "G": {
+      "item": "scguns:stone_gun_barrel"
+    },
+    "I": {
+      "tag": "minecraft:planks"
+    },
+    "J": {
+      "item": "scguns:gun_magazine"
+    }
+  },
+  "blueprint": {
+    "item": "scguns:antique_blueprint"
+  },
   "result": {
     "item": "scguns:repeating_musket",
     "count": 1
-  },
-  "ingredients": {
-    "blueprint": {
-      "item": "scguns:antique_blueprint"
-    },
-    "gun_internal_1": {
-      "item": "minecraft:flint"
-    },
-    "gun_internal_2": {
-      "item": "minecraft:cobblestone"
-    },
-    "gun_top_internal_1": {
-      "item": "scguns:firing_unit"
-    },
-    "gun_top_internal_2": {
-      "item": "scguns:gun_parts"
-    },
-    "gun_barrel_2": {
-      "item": "scguns:stone_gun_barrel"
-    },
-    "gun_barrel_1": {
-      "item": "scguns:stone_gun_barrel"
-    },
-    "gun_grip": {
-      "tag": "minecraft:planks"
-    },
-    "gun_magazine": {
-      "item": "scguns:gun_magazine"
-    }
   }
 }

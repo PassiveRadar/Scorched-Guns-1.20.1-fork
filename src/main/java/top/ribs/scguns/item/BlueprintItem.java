@@ -75,9 +75,9 @@ public class BlueprintItem extends Item {
                 .withStyle(ChatFormatting.BLUE, ChatFormatting.ITALIC));
 
         if (pLevel != null && pLevel.isClientSide) {
-            String activeRecipeName = BlueprintScreen.getActiveRecipeName(pStack);
-            if (activeRecipeName != null) {
-                pTooltipComponents.add(Component.translatable("item.scguns.blueprint.tooltip.active_recipe", activeRecipeName)
+            ResourceLocation activeRecipeId = BlueprintScreen.getActiveRecipe(pStack);
+            if (activeRecipeId != null) {
+                pTooltipComponents.add(Component.translatable("item.scguns.blueprint.tooltip.active_recipe", activeRecipeId.toString())
                         .withStyle(ChatFormatting.GREEN, ChatFormatting.ITALIC));
 
                 pTooltipComponents.add(Component.translatable("item.scguns.blueprint.tooltip.shift_right_click_clear")

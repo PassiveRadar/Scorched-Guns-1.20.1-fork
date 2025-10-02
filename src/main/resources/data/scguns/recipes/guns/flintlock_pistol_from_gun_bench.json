@@ -1,27 +1,32 @@
 {
   "type": "scguns:gun_bench",
+  "pattern": [
+    "    ",
+    "EFG ",
+    "I J "
+  ],
+  "key": {
+    "E": {
+      "item": "minecraft:flint"
+    },
+    "F": {
+      "item": "minecraft:cobblestone"
+    },
+    "G": {
+      "item": "scguns:stone_gun_barrel"
+    },
+    "I": {
+      "tag": "minecraft:planks"
+    },
+    "J": {
+      "tag": "minecraft:planks"
+    }
+  },
+  "blueprint": {
+    "item": "scguns:antique_blueprint"
+  },
   "result": {
     "item": "scguns:flintlock_pistol",
     "count": 1
-  },
-  "ingredients": {
-    "blueprint": {
-      "item": "scguns:antique_blueprint"
-    },
-    "gun_internal_1": {
-      "item": "minecraft:flint"
-    },
-    "gun_internal_2": {
-      "item": "minecraft:cobblestone"
-    },
-    "gun_barrel_1": {
-      "item": "scguns:stone_gun_barrel"
-    },
-    "gun_grip": {
-      "tag": "minecraft:planks"
-    },
-    "gun_magazine": {
-      "tag": "minecraft:planks"
-    }
   }
 }

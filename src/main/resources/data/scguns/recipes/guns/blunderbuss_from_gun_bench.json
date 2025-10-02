@@ -1,33 +1,38 @@
 {
   "type": "scguns:gun_bench",
+  "pattern": [
+    "  C ",
+    "EFGH",
+    "I J "
+  ],
+  "key": {
+    "E": {
+      "item": "minecraft:flint"
+    },
+    "F": {
+      "item": "minecraft:cobblestone"
+    },
+    "C": {
+      "item": "minecraft:stone"
+    },
+    "G": {
+      "item": "scguns:stone_gun_barrel"
+    },
+    "H": {
+      "item": "scguns:stone_gun_barrel"
+    },
+    "I": {
+      "tag": "minecraft:planks"
+    },
+    "J": {
+      "tag": "minecraft:planks"
+    }
+  },
+  "blueprint": {
+    "item": "scguns:antique_blueprint"
+  },
   "result": {
     "item": "scguns:blunderbuss",
     "count": 1
-  },
-  "ingredients": {
-    "blueprint": {
-      "item": "scguns:antique_blueprint"
-    },
-    "gun_internal_1": {
-      "item": "minecraft:flint"
-    },
-    "gun_internal_2": {
-      "item": "minecraft:cobblestone"
-    },
-    "gun_top_barrel_1": {
-      "item": "minecraft:stone"
-    },
-    "gun_barrel_1": {
-      "item": "scguns:stone_gun_barrel"
-    },
-    "gun_barrel_2": {
-      "item": "scguns:stone_gun_barrel"
-    },
-    "gun_grip": {
-      "tag": "minecraft:planks"
-    },
-    "gun_magazine": {
-      "tag": "minecraft:planks"
-    }
   }
 }

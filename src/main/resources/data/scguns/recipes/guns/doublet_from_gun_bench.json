@@ -1,36 +1,41 @@
 {
   "type": "scguns:gun_bench",
+  "pattern": [
+    "  CD",
+    "EFGH",
+    "I J "
+  ],
+  "key": {
+    "E": {
+      "item": "minecraft:flint"
+    },
+    "F": {
+      "item": "minecraft:cobblestone"
+    },
+    "G": {
+      "item": "minecraft:stone"
+    },
+    "H": {
+      "item": "scguns:stone_gun_barrel"
+    },
+    "C": {
+      "item": "minecraft:stone"
+    },
+    "D": {
+      "item": "scguns:stone_gun_barrel"
+    },
+    "I": {
+      "tag": "minecraft:planks"
+    },
+    "J": {
+      "tag": "minecraft:planks"
+    }
+  },
+  "blueprint": {
+    "item": "scguns:antique_blueprint"
+  },
   "result": {
     "item": "scguns:doublet",
     "count": 1
-  },
-  "ingredients": {
-    "blueprint": {
-      "item": "scguns:antique_blueprint"
-    },
-    "gun_internal_1": {
-      "item": "minecraft:flint"
-    },
-    "gun_internal_2": {
-      "item": "minecraft:cobblestone"
-    },
-    "gun_barrel_1": {
-      "item": "minecraft:stone"
-    },
-    "gun_barrel_2": {
-      "item": "scguns:stone_gun_barrel"
-    },
-    "gun_top_barrel_1": {
-      "item": "minecraft:stone"
-    },
-    "gun_top_barrel_2": {
-      "item": "scguns:stone_gun_barrel"
-    },
-    "gun_grip": {
-      "tag": "minecraft:planks"
-    },
-    "gun_magazine": {
-      "tag": "minecraft:planks"
-    }
   }
 }

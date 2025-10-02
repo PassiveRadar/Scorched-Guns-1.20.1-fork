@@ -1,36 +1,41 @@
 {
   "type": "scguns:gun_bench",
+  "pattern": [
+    "ABC ",
+    "EFG ",
+    "I J "
+  ],
+  "key": {
+    "E": {
+      "item": "scguns:firing_unit"
+    },
+    "F": {
+      "item": "scguns:gun_parts"
+    },
+    "A": {
+      "item": "scguns:treated_brass_ingot"
+    },
+    "B": {
+      "item": "scguns:treated_brass_gun_frame"
+    },
+    "I": {
+      "item": "scguns:gun_grip"
+    },
+    "G": {
+      "item": "scguns:gun_barrel"
+    },
+    "C": {
+      "item": "scguns:treated_brass_ingot"
+    },
+    "J": {
+      "item": "scguns:empty_tank"
+    }
+  },
+  "blueprint": {
+    "item": "scguns:treated_brass_blueprint"
+  },
   "result": {
     "item": "scguns:niami",
     "count": 1
-  },
-  "ingredients": {
-    "blueprint": {
-      "item": "scguns:treated_brass_blueprint"
-    },
-    "gun_internal_1": {
-      "item": "scguns:firing_unit"
-    },
-    "gun_internal_2": {
-      "item": "scguns:gun_parts"
-    },
-    "gun_top_internal_1": {
-      "item": "scguns:treated_brass_ingot"
-    },
-    "gun_top_internal_2": {
-      "item": "scguns:treated_brass_gun_frame"
-    },
-    "gun_grip": {
-      "item": "scguns:gun_grip"
-    },
-    "gun_barrel_1": {
-      "item": "scguns:gun_barrel"
-    },
-    "gun_top_barrel_1": {
-      "item": "scguns:treated_brass_ingot"
-    },
-    "gun_magazine": {
-      "item": "scguns:empty_tank"
-    }
   }
 }

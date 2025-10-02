@@ -1,33 +1,38 @@
 {
   "type": "scguns:gun_bench",
+  "pattern": [
+    "AB  ",
+    "EFG ",
+    "I J "
+  ],
+  "key": {
+    "E": {
+      "item": "scguns:firing_unit"
+    },
+    "F": {
+      "item": "scguns:heavy_gun_parts"
+    },
+    "B": {
+      "item": "scguns:diamond_steel_ingot"
+    },
+    "A": {
+      "item": "scguns:diamond_steel_ingot"
+    },
+    "G": {
+      "item": "scguns:gun_barrel"
+    },
+    "I": {
+      "item": "scguns:gun_grip"
+    },
+    "J": {
+      "item": "scguns:gun_magazine"
+    }
+  },
+  "blueprint": {
+    "item": "scguns:diamond_steel_blueprint"
+  },
   "result": {
     "item": "scguns:krauser",
     "count": 1
-  },
-  "ingredients": {
-    "blueprint": {
-      "item": "scguns:diamond_steel_blueprint"
-    },
-    "gun_internal_1": {
-      "item": "scguns:firing_unit"
-    },
-    "gun_internal_2": {
-      "item": "scguns:heavy_gun_parts"
-    },
-    "gun_top_internal_2": {
-      "item": "scguns:diamond_steel_ingot"
-    },
-    "gun_top_internal_1": {
-      "item": "scguns:diamond_steel_ingot"
-    },
-    "gun_barrel_1": {
-      "item": "scguns:gun_barrel"
-    },
-    "gun_grip": {
-      "item": "scguns:gun_grip"
-    },
-    "gun_magazine": {
-      "item": "scguns:gun_magazine"
-    }
   }
 }

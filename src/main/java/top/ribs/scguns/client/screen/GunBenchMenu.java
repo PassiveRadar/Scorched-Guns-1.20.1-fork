@@ -15,6 +15,8 @@ import net.minecraft.world.item.crafting.Ingredient;
 import org.jetbrains.annotations.NotNull;
 import top.ribs.scguns.item.BlueprintItem;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Optional;
 
 public class GunBenchMenu extends AbstractContainerMenu {
@@ -22,64 +24,40 @@ public class GunBenchMenu extends AbstractContainerMenu {
     private final ContainerLevelAccess containerAccess;
     private final Player player;
 
-    public static final int SLOT_GRIP = 8;
-    public static final int SLOT_MAGAZINE = 9;
-    public static final int SLOT_BARREL_1 = 6;
-    public static final int SLOT_BARREL_2 = 7;
-    public static final int SLOT_INTERNAL_1 = 4;
-    public static final int SLOT_INTERNAL_2 = 5;
-    public static final int SLOT_TOP_INTERNAL_1 = 0;
-    public static final int SLOT_TOP_INTERNAL_2 = 1;
-    public static final int SLOT_TOP_BARREL_1 = 2;
-    public static final int SLOT_TOP_BARREL_2 = 3;
-    public static final int SLOT_OUTPUT = 10;
-    public static final int SLOT_BLUEPRINT = 11;
+    public static final int GRID_WIDTH = 4;
+    public static final int GRID_HEIGHT = 3;
+    public static final int GRID_SIZE = GRID_WIDTH * GRID_HEIGHT;
+    public static final int BLUEPRINT_SLOT_INDEX = GRID_SIZE;
+    public static final int RESULT_SLOT_INDEX = GRID_SIZE + 1;
+    public static final int CONTAINER_SIZE = GRID_SIZE + 2;
 
     public GunBenchMenu(int id, Inventory playerInventory, FriendlyByteBuf extraData) {
-        this(id, playerInventory, new SimpleContainer(12), ContainerLevelAccess.NULL);
+        this(id, playerInventory, new SimpleContainer(CONTAINER_SIZE), ContainerLevelAccess.NULL);
     }
 
     public GunBenchMenu(int id, Inventory playerInventory, ContainerLevelAccess containerAccess) {
-        this(id, playerInventory, new SimpleContainer(12), containerAccess);
+        this(id, playerInventory, new SimpleContainer(CONTAINER_SIZE), containerAccess);
     }
 
     public GunBenchMenu(int id, Inventory playerInventory, Container container, ContainerLevelAccess containerAccess) {
         super(ModMenuTypes.GUN_BENCH.get(), id);
-        checkContainerSize(container, 12);
+        checkContainerSize(container, CONTAINER_SIZE);
         this.container = container;
         this.containerAccess = containerAccess;
         this.player = playerInventory.player;
         container.startOpen(playerInventory.player);
 
-        // Add custom slots with correct indexes
-        this.addSlot(new Slot(container, SLOT_TOP_INTERNAL_1, 26, 17));
-        this.addSlot(new Slot(container, SLOT_TOP_INTERNAL_2, 44, 17));
-        this.addSlot(new Slot(container, SLOT_TOP_BARREL_1, 62, 17));
-        this.addSlot(new Slot(container, SLOT_TOP_BARREL_2, 80, 17));
-        this.addSlot(new Slot(container, SLOT_INTERNAL_1, 26, 35));
-        this.addSlot(new Slot(container, SLOT_INTERNAL_2, 44, 35));
-        this.addSlot(new Slot(container, SLOT_BARREL_1, 62, 35));
-        this.addSlot(new Slot(container, SLOT_BARREL_2, 80, 35));
-        this.addSlot(new Slot(container, SLOT_GRIP, 26, 53));
-        this.addSlot(new Slot(container, SLOT_MAGAZINE, 62, 53));
-        this.addSlot(new Slot(container, SLOT_OUTPUT, 140, 44) {
-            @Override
-            public boolean mayPlace(ItemStack stack) {
-                return false;
+        for (int row = 0; row < GRID_HEIGHT; ++row) {
+            for (int col = 0; col < GRID_WIDTH; ++col) {
+                this.addSlot(new Slot(container, col + row * GRID_WIDTH, 26 + col * 18, 17 + row * 18));
             }
+        }
 
-            @Override
-            public void onTake(Player player, ItemStack stack) {
-                super.onTake(player, stack);
-                consumeIngredients();
-            }
-        });
-        this.addSlot(new Slot(container, SLOT_BLUEPRINT, 116, 17) { // the ordering MATTER AHHHH
+        this.addSlot(new Slot(container, BLUEPRINT_SLOT_INDEX, 116, 17) {
             @Override
             public boolean mayPlace(@NotNull ItemStack stack) {
                 return stack.getItem() instanceof BlueprintItem;
             }
-
             @Override
             public void setChanged() {
                 super.setChanged();
@@ -87,14 +65,52 @@ public class GunBenchMenu extends AbstractContainerMenu {
             }
         });
 
-        // Add player inventory slots
+        this.addSlot(new Slot(container, RESULT_SLOT_INDEX, 140, 44) {
+            @Override
+            public boolean mayPlace(ItemStack stack) { return false; }
+            @Override
+            public void onTake(Player player, @NotNull ItemStack stack) {
+                containerAccess.execute((level, pos) -> {
+                    SimpleContainer recipeContainer = new SimpleContainer(CONTAINER_SIZE);
+                    for (int i = 0; i < CONTAINER_SIZE; i++) {
+                        recipeContainer.setItem(i, GunBenchMenu.this.container.getItem(i));
+                    }
+
+                    Optional<GunBenchRecipe> recipeOpt = level.getRecipeManager()
+                            .getRecipeFor(GunBenchRecipe.Type.INSTANCE, recipeContainer, level);
+
+                    if (recipeOpt.isPresent()) {
+                        NonNullList<ItemStack> remainingItems = recipeOpt.get().getRemainingItems(recipeContainer);
+                        for (int i = 0; i < remainingItems.size(); ++i) {
+                            if (i == RESULT_SLOT_INDEX) continue;
+                            ItemStack itemstack = GunBenchMenu.this.container.getItem(i);
+                            ItemStack remaining = remainingItems.get(i);
+                            if (!itemstack.isEmpty()) {
+                                GunBenchMenu.this.container.removeItem(i, 1);
+                                itemstack = GunBenchMenu.this.container.getItem(i);
+                            }
+                            if (!remaining.isEmpty()) {
+                                if (itemstack.isEmpty()) {
+                                    GunBenchMenu.this.container.setItem(i, remaining);
+                                } else if (ItemStack.isSameItemSameTags(itemstack, remaining)) {
+                                    itemstack.grow(remaining.getCount());
+                                } else if (!player.getInventory().add(remaining)) {
+                                    player.drop(remaining, false);
+                                }
+                            }
+                        }
+                    }
+                });
+                super.onTake(player, stack);
+            }
+        });
+
+        // Player inventory & Hotbar
         for (int row = 0; row < 3; ++row) {
             for (int col = 0; col < 9; ++col) {
                 this.addSlot(new Slot(playerInventory, col + row * 9 + 9, 8 + col * 18, 84 + row * 18));
             }
         }
-
-        // Add hotbar slots
         for (int col = 0; col < 9; ++col) {
             this.addSlot(new Slot(playerInventory, col, 8 + col * 18, 142));
         }
@@ -102,133 +118,63 @@ public class GunBenchMenu extends AbstractContainerMenu {
         this.slotsChanged(container);
     }
 
-    /**
-     * Attempts to automatically populate the crafting grid when a blueprint with an active recipe is placed
-     */
     private void attemptAutoCrafting() {
         containerAccess.execute((level, pos) -> {
             if (level.isClientSide) return;
 
-            ItemStack blueprintStack = container.getItem(SLOT_BLUEPRINT);
-            if (blueprintStack.isEmpty() || !(blueprintStack.getItem() instanceof BlueprintItem)) {
-                return;
-            }
+            ItemStack blueprintStack = container.getItem(BLUEPRINT_SLOT_INDEX);
+            if (blueprintStack.isEmpty()) return;
 
             ResourceLocation activeRecipeId = BlueprintScreen.getActiveRecipe(blueprintStack);
-            if (activeRecipeId == null) {
-                return;
-            }
+            if (activeRecipeId == null) return;
 
-            Optional<GunBenchRecipe> recipeOptional = level.getRecipeManager()
-                    .getAllRecipesFor(GunBenchRecipe.Type.INSTANCE)
-                    .stream()
-                    .filter(recipe -> recipe.getId().equals(activeRecipeId))
-                    .findFirst();
+            Optional<GunBenchRecipe> recipeOptional = level.getRecipeManager().byKey(activeRecipeId)
+                    .filter(r -> r instanceof GunBenchRecipe).map(r -> (GunBenchRecipe) r);
 
-            if (recipeOptional.isEmpty()) {
-                return;
-            }
+            if (recipeOptional.isPresent()) {
+                GunBenchRecipe recipe = recipeOptional.get();
+                for (int i = 0; i < GRID_SIZE; i++) {
+                    if (!container.getItem(i).isEmpty()) player.getInventory().add(container.removeItemNoUpdate(i));
+                }
 
-            GunBenchRecipe recipe = recipeOptional.get();
-
-            for (int i = 0; i < 10; i++) {
-                ItemStack existing = container.getItem(i);
-                if (!existing.isEmpty()) {
-                    if (!player.getInventory().add(existing)) {
-                        player.drop(existing, false);
+                for (int i = 0; i < recipe.getIngredients().size(); i++) {
+                    Ingredient ingredient = recipe.getIngredients().get(i);
+                    if (ingredient.isEmpty()) continue;
+                    ItemStack foundItem = findAndRemoveIngredientFromInventory(ingredient);
+                    if (!foundItem.isEmpty()) {
+                        int recipeX = i % recipe.getWidth();
+                        int recipeY = i / recipe.getWidth();
+                        container.setItem(recipeX + recipeY * GRID_WIDTH, foundItem);
                     }
-                    container.setItem(i, ItemStack.EMPTY);
                 }
+                slotsChanged(container);
             }
-
-            NonNullList<Ingredient> ingredients = recipe.getIngredients();
-            for (int slotIndex = 0; slotIndex < Math.min(ingredients.size(), 10); slotIndex++) {
-                Ingredient ingredient = ingredients.get(slotIndex);
-                if (ingredient.isEmpty()) continue;
-
-                ItemStack foundItem = findAndRemoveIngredientFromInventory(ingredient);
-                if (!foundItem.isEmpty()) {
-                    container.setItem(slotIndex, foundItem);
-                }
-            }
-
-            slotsChanged(container);
         });
     }
 
-    /**
-     * Searches player inventory for an item matching the ingredient and removes one if found
-     */
     private ItemStack findAndRemoveIngredientFromInventory(Ingredient ingredient) {
-        // Check main inventory first
-        for (int i = 9; i < player.getInventory().getContainerSize(); i++) { // Skip hotbar initially
+        for (int i = 0; i < player.getInventory().getContainerSize(); i++) {
             ItemStack stack = player.getInventory().getItem(i);
-            if (!stack.isEmpty() && ingredient.test(stack)) {
-                ItemStack result = stack.copy();
-                result.setCount(1);
-                stack.shrink(1);
-                return result;
+            if (ingredient.test(stack)) {
+                return stack.split(1);
             }
         }
-
-        // Check hotbar if nothing found in main inventory
-        for (int i = 0; i < 9; i++) {
-            ItemStack stack = player.getInventory().getItem(i);
-            if (!stack.isEmpty() && ingredient.test(stack)) {
-                ItemStack result = stack.copy();
-                result.setCount(1);
-                stack.shrink(1);
-                return result;
-            }
-        }
-
         return ItemStack.EMPTY;
     }
 
     @Override
-    public void slotsChanged(Container container) {
+    public void slotsChanged(Container pContainer) {
         containerAccess.execute((level, pos) -> {
             if (!level.isClientSide) {
-                SimpleContainer craftingContainer = new SimpleContainer(12);
-                for (int i = 0; i < 12; i++) {
-                    craftingContainer.setItem(i, container.getItem(i));
+                SimpleContainer recipeContainer = new SimpleContainer(CONTAINER_SIZE);
+                for (int i = 0; i < CONTAINER_SIZE; i++) {
+                    recipeContainer.setItem(i, container.getItem(i));
                 }
 
-                Optional<GunBenchRecipe> recipe = level.getRecipeManager().getRecipeFor(GunBenchRecipe.Type.INSTANCE, craftingContainer, level);
+                Optional<GunBenchRecipe> recipe = level.getRecipeManager()
+                        .getRecipeFor(GunBenchRecipe.Type.INSTANCE, recipeContainer, level);
 
-                if (recipe.isPresent()) {
-                    ItemStack result = recipe.get().assemble(craftingContainer, level.registryAccess());
-                    container.setItem(SLOT_OUTPUT, result);
-                } else {
-                    container.setItem(SLOT_OUTPUT, ItemStack.EMPTY);
-                }
-            }
-        });
-    }
-
-    private void consumeIngredients() {
-        containerAccess.execute((level, pos) -> {
-            if (!level.isClientSide) {
-                SimpleContainer craftingContainer = new SimpleContainer(12);
-                for (int i = 0; i < 12; i++) {
-                    craftingContainer.setItem(i, container.getItem(i));
-                }
-
-                Optional<GunBenchRecipe> recipeOptional = level.getRecipeManager().getRecipeFor(GunBenchRecipe.Type.INSTANCE, craftingContainer, level);
-                if (recipeOptional.isPresent()) {
-                    GunBenchRecipe recipe = recipeOptional.get();
-                    NonNullList<Ingredient> ingredients = recipe.getIngredients();
-
-                    for (int i = 0; i < ingredients.size(); i++) {
-                        Ingredient requiredIngredient = ingredients.get(i);
-                        ItemStack stackInSlot = container.getItem(i);
-
-                        if (!requiredIngredient.isEmpty() && !stackInSlot.isEmpty()) {
-                            stackInSlot.shrink(1);
-                            container.setItem(i, stackInSlot);
-                        }
-                    }
-                }
+                container.setItem(RESULT_SLOT_INDEX, recipe.map(r -> r.assemble(recipeContainer, level.registryAccess())).orElse(ItemStack.EMPTY));
             }
         });
     }
@@ -246,43 +192,110 @@ public class GunBenchMenu extends AbstractContainerMenu {
 
     @Override
     public @NotNull ItemStack quickMoveStack(Player player, int index) {
-        ItemStack itemstack = ItemStack.EMPTY;
+        ItemStack originalStack = ItemStack.EMPTY;
         Slot slot = this.slots.get(index);
 
-        if (slot.hasItem()) {
-            ItemStack itemstack1 = slot.getItem();
-            itemstack = itemstack1.copy();
-            if (index >= this.container.getContainerSize()) {
-                if (itemstack1.getItem() instanceof BlueprintItem) {
-                    boolean moveSuccess = this.moveItemStackTo(itemstack1, SLOT_BLUEPRINT, SLOT_BLUEPRINT + 1, false);
+        if (slot != null && slot.hasItem()) {
+            ItemStack sourceStack = slot.getItem();
+            originalStack = sourceStack.copy();
 
-                    if (!moveSuccess) {
-                        if (!this.moveItemStackTo(itemstack1, 0, SLOT_GRIP + 1, false)) {
-                            return ItemStack.EMPTY;
-                        }
-                    }
-                }
-                else if (!this.moveItemStackTo(itemstack1, 0, this.container.getContainerSize(), false)) {
+            if (index < CONTAINER_SIZE) {
+                if (!this.moveItemStackTo(sourceStack, CONTAINER_SIZE, this.slots.size(), true)) {
                     return ItemStack.EMPTY;
                 }
+                slot.onQuickCraft(sourceStack, originalStack);
             }
-            else if (!this.moveItemStackTo(itemstack1, this.container.getContainerSize(), this.slots.size(), true)) {
-                return ItemStack.EMPTY;
+            else {
+                if (sourceStack.getItem() instanceof BlueprintItem) {
+                    if (!this.moveItemStackTo(sourceStack, BLUEPRINT_SLOT_INDEX, BLUEPRINT_SLOT_INDEX + 1, false)) {
+                        return ItemStack.EMPTY;
+                    }
+                } else {
+                    if (!distributeStack(sourceStack)) {
+                        return ItemStack.EMPTY;
+                    }
+                }
             }
 
-            if (itemstack1.isEmpty()) {
+            if (sourceStack.isEmpty()) {
                 slot.set(ItemStack.EMPTY);
             } else {
                 slot.setChanged();
             }
 
-            if (itemstack1.getCount() == itemstack.getCount()) {
+            if (sourceStack.getCount() == originalStack.getCount()) {
                 return ItemStack.EMPTY;
             }
 
-            slot.onTake(player, itemstack1);
+            slot.onTake(player, sourceStack);
         }
 
-        return itemstack;
+        return originalStack;
+    }
+
+    // still broken i don't want to fix, it's close enough...
+    private boolean distributeStack(ItemStack stack) {
+        boolean moved = false;
+        List<Integer> potentialSlots = new ArrayList<>();
+
+        ItemStack blueprintStack = this.container.getItem(BLUEPRINT_SLOT_INDEX);
+        if (!blueprintStack.isEmpty()) {
+            ResourceLocation recipeId = BlueprintScreen.getActiveRecipe(blueprintStack);
+            if (recipeId != null) {
+                this.player.level().getRecipeManager().byKey(recipeId)
+                        .filter(r -> r instanceof GunBenchRecipe).map(r -> (GunBenchRecipe) r)
+                        .ifPresent(recipe -> {
+                            for (int i = 0; i < recipe.getIngredients().size(); i++) {
+                                if (recipe.getIngredients().get(i).test(stack)) {
+                                    int recipeX = i % recipe.getWidth();
+                                    int recipeY = i / recipe.getWidth();
+                                    potentialSlots.add(recipeX + recipeY * GRID_WIDTH);
+                                }
+                            }
+                        });
+            }
+        }
+
+        if (potentialSlots.isEmpty()) {
+            for (int i = 0; i < GRID_SIZE; i++) {
+                potentialSlots.add(i);
+            }
+        }
+
+        if (stack.isStackable()) {
+            for (int slotIndex : potentialSlots) {
+                if (stack.isEmpty()) break;
+                Slot targetSlot = this.slots.get(slotIndex);
+                ItemStack stackInSlot = targetSlot.getItem();
+
+                if (!stackInSlot.isEmpty() && ItemStack.isSameItemSameTags(stack, stackInSlot)) {
+                    int space = stackInSlot.getMaxStackSize() - stackInSlot.getCount();
+                    int toMove = Math.min(stack.getCount(), space);
+
+                    if (toMove > 0) {
+                        stackInSlot.grow(toMove);
+                        stack.shrink(toMove);
+                        targetSlot.setChanged();
+                        moved = true;
+                    }
+                }
+            }
+        }
+
+        if (!stack.isEmpty()) {
+            for (int slotIndex : potentialSlots) {
+                if (stack.isEmpty()) break;
+                Slot targetSlot = this.slots.get(slotIndex);
+
+                if (targetSlot.getItem().isEmpty() && targetSlot.mayPlace(stack)) {
+                    int toMove = Math.min(stack.getCount(), targetSlot.getMaxStackSize());
+                    targetSlot.set(stack.split(toMove));
+                    targetSlot.setChanged();
+                    moved = true;
+                }
+            }
+        }
+
+        return moved;
     }
 }

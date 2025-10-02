@@ -1,36 +1,41 @@
 {
   "type": "scguns:gun_bench",
+  "pattern": [
+    "AB  ",
+    "EFGH",
+    "I J "
+  ],
+  "key": {
+    "E": {
+      "item": "scguns:rapid_firing_unit"
+    },
+    "F": {
+      "item": "scguns:gun_parts"
+    },
+    "A": {
+      "item": "scguns:treated_brass_ingot"
+    },
+    "B": {
+      "item": "scguns:treated_brass_gun_frame"
+    },
+    "H": {
+      "item": "scguns:gun_barrel"
+    },
+    "I": {
+      "item": "scguns:gun_grip"
+    },
+    "G": {
+      "item": "scguns:gun_barrel"
+    },
+    "J": {
+      "tag": "minecraft:planks"
+    }
+  },
+  "blueprint": {
+    "item": "scguns:treated_brass_blueprint"
+  },
   "result": {
     "item": "scguns:grandle_og",
     "count": 1
-  },
-  "ingredients": {
-    "blueprint": {
-      "item": "scguns:treated_brass_blueprint"
-    },
-    "gun_internal_1": {
-      "item": "scguns:rapid_firing_unit"
-    },
-    "gun_internal_2": {
-      "item": "scguns:gun_parts"
-    },
-    "gun_top_internal_1": {
-      "item": "scguns:treated_brass_ingot"
-    },
-    "gun_top_internal_2": {
-      "item": "scguns:treated_brass_gun_frame"
-    },
-    "gun_barrel_2": {
-      "item": "scguns:gun_barrel"
-    },
-    "gun_grip": {
-      "item": "scguns:gun_grip"
-    },
-    "gun_barrel_1": {
-      "item": "scguns:gun_barrel"
-    },
-    "gun_magazine": {
-      "tag": "minecraft:planks"
-    }
   }
 }
